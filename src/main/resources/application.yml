@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: github-dashboard
+
+github:
+  api:
+    base-url: https://api.github.com
+    # Optional: set GITHUB_TOKEN env var to raise GitHub's rate limit from 60/hr to 5000/hr
+    # and to access private repos you have permission for.
+    token: ${GITHUB_TOKEN:}
+  cache:
+    # How long fetched data is cached, in minutes
+    ttl-minutes: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.example.githubdashboard: INFO
